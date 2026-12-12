@@ -9,6 +9,113 @@
  */
 window.PROMPTS = [
   {
+    id: "2026-hunan-small-actions",
+    year: 2026,
+    paper: "湖南省中考",
+    genre: "公众号投稿",
+    title: "Small Actions Lead to a Bright Future",
+    fullScore: 15,
+    wordNote: "80 左右",
+    timeLimit: 20,
+    practiced: true,
+    task: [
+      "为了引导青少年阳光健康地成长，某英语公众号计划做一期以“Small Actions Lead to a Bright Future”为主题的推文。请根据以下信息写一篇 80 词左右的英语短文投稿。",
+      "图示提示：阅读（do some reading）、做家务（do housework）；并结合自身实际，至少再增加一条其他信息（如定期运动、做志愿活动）。"
+    ],
+    requirements: [
+      "文中须包含图示中已给提示信息，并结合自身实际，至少再增加一条其他信息",
+      "不得出现真实人名、校名和地名",
+      "词数 80 左右；开头已给出，不计入总词数"
+    ],
+    table: {
+      columns: [
+        { label: "图示提示", items: ["do some reading", "do housework"] },
+        { label: "自己增加", items: ["至少再写一条，如 exercise regularly / volunteer in the community"] }
+      ]
+    },
+    tableNote: "原卷提示为图示，文字按解析版说明整理；实际作答时至少要写到阅读、做家务，再自己补一条。",
+    givenStart: "Small Actions Lead to a Bright Future\nA bright future starts with small actions. I'd like to share my opinions.",
+    givenEnd: "",
+    points: [
+      { id: "x1", group: "内容要点", text: "阅读的作用（开阔眼界、独立思考、增长智慧）" },
+      { id: "x2", group: "内容要点", text: "做家务的作用（学会照顾自己、理解家人辛苦）" },
+      { id: "x3", group: "内容要点", text: "自己增加的一条行动及作用（运动、志愿服务等）" },
+      { id: "x4", group: "内容要点", text: "结尾总结：小事坚持做，未来会更好" },
+      { id: "x5", group: "结构", text: "开头接住已给句子，正文分点，结尾收束" }
+    ],
+    model: {
+      structure: "三段式 · 开头（已给）→ 三条小行动 → 总结升华",
+      paras: [
+        { label: "第一段 · 开头（已给）", role: "点题：美好的未来从小事开始，下面分享我的看法", given: true, text: "Small Actions Lead to a Bright Future. A bright future starts with small actions. I'd like to share my opinions." },
+        { label: "第二段 · 三条小行动", role: "First 阅读、Second 做家务、Third 运动，每条都写“做什么 + 有什么用”", text: "First, doing some reading can open our eyes and make us think independently. Reading various books, we can gain wisdom. Second, doing housework regularly helps us learn to look after ourselves well. It makes us gradually understand the hard work that our family members bear. Third, exercising regularly helps build up our body and make us energetic enough to face challenges." },
+        { label: "第三段 · 总结", role: "承认小事简单，但强调积累，用 If 条件句收尾", text: "These small actions might seem simple, but they help us grow little by little. If we keep doing them, we will have a bright future." }
+      ]
+    },
+    modelPoints: ["x1", "x2", "x3", "x4", "x5"],
+    highlights: [
+      { para: 1, point: "x1", en: "First, doing some reading can open our eyes and make us think independently.", cn: "首先，阅读能开阔我们的眼界，让我们独立思考。", tip: "动名词 doing 作主语；open our eyes / think independently 两个作用并列。", alt: "First, reading helps us see more and think for ourselves." },
+      { para: 1, point: "x1", en: "Reading various books, we can gain wisdom.", cn: "读各种各样的书，我们能获得智慧。", tip: "现在分词短语放句首作状语，句子更紧凑。", alt: "By reading different books, we can gain wisdom." },
+      { para: 1, point: "x2", en: "It makes us gradually understand the hard work that our family members bear.", cn: "它让我们慢慢理解家人承担的辛苦。", tip: "make sb do + that 定语从句，把“做家务的意义”写具体。", alt: "It helps us understand how hard our family works." },
+      { para: 2, point: "x4", en: "These small actions might seem simple, but they help us grow little by little.", cn: "这些小事也许看起来简单，但它们帮助我们一点点成长。", tip: "might seem... but... 先让步再转折，适合总结。", alt: "These actions are simple, but they make a big difference." },
+      { para: 2, point: "x4", en: "If we keep doing them, we will have a bright future.", cn: "如果我们坚持做下去，我们会有光明的未来。", tip: "If 条件句 + keep doing，直接呼应标题。", alt: "Keep doing them, and we will have a bright future." }
+    ],
+    sourceNote: "范文出自 2026 年湖南省中考英语试题解析版（例文）。"
+  },
+
+  {
+    id: "2025-hunan-family",
+    year: 2025,
+    paper: "湖南省中考",
+    genre: "论坛跟帖",
+    title: "Spending more time with family or friends?",
+    fullScore: 15,
+    wordNote: "80 左右",
+    timeLimit: 20,
+    practiced: true,
+    task: [
+      "在假期，我们应该更多地陪伴家人还是朋友呢？在学校英语论坛上，同学们以此为话题发帖讨论。假如你是李华，请你跟帖参与讨论。",
+      "内容包括：（1）陈述你的观点并说明理由；（2）结合观点，介绍你的假期计划。"
+    ],
+    requirements: [
+      "文中不得出现真实姓名和校名等信息",
+      "写作词数为 80 个左右"
+    ],
+    table: {
+      columns: [
+        { label: "Mike · 2 分钟前", items: ["想多陪家人", "打算在家帮忙照看弟弟"] },
+        { label: "Gina · 5 分钟前", items: ["更想多陪朋友", "准备一起讨论项目或做志愿者"] }
+      ]
+    },
+    tableNote: "原帖在论坛界面里，这里按原帖内容整理成表格。",
+    givenStart: "",
+    givenEnd: "",
+    points: [
+      { id: "y1", group: "内容要点", text: "明确观点：更想陪家人（或朋友）" },
+      { id: "y2", group: "内容要点", text: "给出理由（爱、支持、共同话题等）" },
+      { id: "y3", group: "内容要点", text: "假期计划：具体做哪几件事" },
+      { id: "y4", group: "内容要点", text: "计划与观点一致，能自圆其说" },
+      { id: "y5", group: "内容要点", text: "可顺带交代另一方（如给朋友打电话）" }
+    ],
+    model: {
+      structure: "两段式 · 观点与理由 → 假期计划",
+      paras: [
+        { label: "第一段 · 观点与理由", role: "第一句直接表态，第二句给两条理由", text: "I think we should spend more time with family during holidays. Family members give us unconditional love and support, and holidays are the perfect time to strengthen these bonds." },
+        { label: "第二段 · 假期计划", role: "先写陪家人的具体安排，再补一句朋友，最后回扣观点", text: "During this vacation, I plan to help my parents with housework and cook meals together. We will also visit my grandparents, as they always enjoy sharing stories with me. Of course, I won't forget my friends—I will make a video call to them every week and meet for a short outing. But family comes first because they are my lifelong pillars." }
+      ]
+    },
+    modelPoints: ["y1", "y2", "y3", "y4", "y5"],
+    highlights: [
+      { para: 0, point: "y1", en: "I think we should spend more time with family during holidays.", cn: "我认为假期我们应该多花时间陪家人。", tip: "跟帖第一句就表态，别让读者猜你的立场。", alt: "In my opinion, family should come first during holidays." },
+      { para: 0, point: "y2", en: "Family members give us unconditional love and support, and holidays are the perfect time to strengthen these bonds.", cn: "家人给我们无条件的爱与支持，假期正是加深这些纽带的好时机。", tip: "unconditional love / strengthen bonds 两个短语把理由写得有分量。", alt: "Our family always support us, so holidays are a good time to stay together." },
+      { para: 1, point: "y3", en: "During this vacation, I plan to help my parents with housework and cook meals together.", cn: "这个假期，我打算帮父母做家务，一起做饭。", tip: "plan to do + help sb with sth，计划要落到具体动作。", alt: "This holiday I will do housework and cook with my parents." },
+      { para: 1, point: "y3", en: "We will also visit my grandparents, as they always enjoy sharing stories with me.", cn: "我们还会去看望爷爷奶奶，因为他们总喜欢和我分享故事。", tip: "as 引导原因状语从句，补出“为什么去看爷爷奶奶”。", alt: "We will visit my grandparents because they love telling me stories." },
+      { para: 1, point: "y5", en: "Of course, I won't forget my friends—I will make a video call to them every week and meet for a short outing.", cn: "当然，我也不会忘了朋友——我会每周和他们视频，并短聚一次。", tip: "先让一步再补充，观点更周全，不会显得非此即彼。", alt: "I will also keep in touch with my friends by calling them." },
+      { para: 1, point: "y4", en: "But family comes first because they are my lifelong pillars.", cn: "但家人优先，因为他们是我一生的支柱。", tip: "come first / lifelong pillars 收尾有力，回扣观点。", alt: "Family always comes first for me." }
+    ],
+    sourceNote: "范文出自 2025 年湖南省中考英语真题解析版（例文）。",
+    note: "范文持“多陪家人”的立场；写“多陪朋友”同样可以，结构照搬：先表态、再理由、再计划、最后回扣。"
+  },
+  {
     id: "2024-hunan-sports",
     year: 2024,
     paper: "湖南省中考",
@@ -17,7 +124,6 @@ window.PROMPTS = [
     fullScore: 15,
     wordNote: "80 左右",
     timeLimit: 20,
-    practiced: true,
     task: [
       "英语课上老师要求以“Sports make us better”为话题开展三人一组的讨论。假定你是李华，将代表小组在全班发言，请根据以下信息写一篇英文发言稿，内容包括：",
       "（1）介绍你们各自喜欢的运动；（2）谈谈运动对你们的影响。"
@@ -180,7 +286,6 @@ window.PROMPTS = [
     fullScore: 15,
     wordNote: "80 左右",
     timeLimit: 20,
-    practiced: true,
     task: [
       "假定你是李华，2022 年亚运会将在杭州举行，你想成为一名志愿者，请用英语给组委会写一封信，内容包括：",
       "1. 擅长英语，口语很棒；2. 性格外向，乐于助人；3. 爱好运动，了解亚运会等。"
