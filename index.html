@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<title>英语写作陪练</title>
+<style>
+  :root{
+    --bg:#f6f3ec;
+    --card:#ffffff;
+    --ink:#20242b;
+    --muted:#6b7280;
+    --line:#e7e2d8;
+    --accent:#b45309;
+    --accent-soft:#fdf1e3;
+    --green:#15803d;
+    --green-soft:#eaf5ee;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    padding:0 0 calc(28px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+  }
+  #app{max-width:600px;margin:0 auto;padding:0 14px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}
+  h2{font-size:19px;margin:0 0 6px}
+  h3{font-size:16px;margin:18px 0 8px}
+  p{margin:0 0 10px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .top{padding:22px 4px 12px}
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    padding:16px;margin:12px 0;
+    box-shadow:0 1px 2px rgba(32,36,43,.05),0 6px 18px rgba(32,36,43,.04);
+  }
+  .card.flat{box-shadow:none;border:1px solid var(--line)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+  .tag{
+    font-size:12px;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:2px 9px;line-height:1.7;
+  }
+  .tag.done{color:var(--green);background:var(--green-soft)}
+  .btn{
+    display:block;width:100%;border:0;border-radius:13px;
+    background:var(--accent);color:#fff;font-size:17px;font-weight:600;
+    padding:14px 16px;margin:14px 0 4px;cursor:pointer;
+    font-family:inherit;
+  }
+  .btn:disabled{background:#d6cfc2;color:#8b8378}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.plain{background:transparent;color:var(--muted);font-weight:500;font-size:15px;padding:10px}
+  .steps{display:flex;align-items:center;gap:6px;margin:4px 2px 10px;font-size:12px;color:var(--muted)}
+  .steps b{color:var(--accent);font-weight:600}
+  .dot{width:6px;height:6px;border-radius:50%;background:#d8d2c6}
+  .dot.on{background:var(--accent)}
+  .bar{height:3px;background:#eae4d8;border-radius:2px;overflow:hidden;margin:2px 0 10px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+  .prompt-title{font-size:20px;font-weight:700;margin:2px 0 10px;line-height:1.4}
+  .prompt-body p{font-size:17px}
+  .req{margin:10px 0 0;padding:0 0 0 20px;font-size:15px;color:#3f4550}
+  .req li{margin:4px 0}
+  .given{
+    background:#faf7f0;border:1px dashed #d9d1c1;border-radius:10px;
+    padding:10px 12px;font-size:15.5px;white-space:pre-wrap;margin:8px 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.7;
+  }
+  .given-label{font-size:12px;color:var(--muted);margin-top:10px}
+  table.pt{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+  table.pt th,table.pt td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.pt th{background:#faf7f0;font-size:14px;color:#4b5563;font-weight:600}
+  .vocab{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+  .vocab span{font-size:13px;background:#f3efe6;border-radius:8px;padding:4px 8px;color:#4b5563}
+  .clock-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0}
+  .clock{font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:700;color:var(--accent);letter-spacing:1px}
+  .switch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .switch input{width:44px;height:26px;appearance:none;background:#ded8cb;border-radius:999px;position:relative;transition:.2s;outline:none}
+  .switch input:checked{background:var(--accent)}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .switch input:checked::after{transform:translateX(18px)}
+  .hint{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  .checkitem{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #f0ece3;font-size:15.5px}
+  .checkitem:last-child{border-bottom:0}
+  .checkitem input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+  .group-label{font-size:13px;color:var(--muted);margin:14px 0 2px;font-weight:600}
+  .counter{font-size:13.5px;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:6px 10px;display:inline-block;margin:6px 0 0}
+  .counter.ok{color:var(--green);background:var(--green-soft)}
+  .field{margin:12px 0}
+  .field label{display:block;font-size:14px;color:#4b5563;margin-bottom:6px}
+  input[type=number],textarea{
+    width:100%;border:1px solid #ddd6c8;border-radius:10px;background:#fff;
+    padding:11px 12px;font-size:16px;font-family:inherit;color:var(--ink);
+  }
+  textarea{min-height:84px;resize:vertical;line-height:1.6}
+  .band{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #e7e2d8;border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;background:#fff}
+  .band input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .band span{font-size:15px}
+  .band b{font-size:15px}
+  .band small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .band.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .sentence{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:9px 0;background:#fff}
+  .sentence .en{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+  .sentence .num{flex:none;width:22px;height:22px;border-radius:50%;background:#f3efe6;color:#8a7b63;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+  .sentence .txt{font-size:16px;line-height:1.6}
+  .sentence .more{display:none;margin:9px 0 0 31px;padding-top:9px;border-top:1px dashed #e7e2d8;font-size:14.5px;color:#3f4550}
+  .sentence.open .more{display:block}
+  .sentence .cn{color:#4b5563;margin-bottom:6px}
+  .sentence .tip{color:var(--accent);margin-bottom:4px}
+  .sentence .alt{color:var(--muted);font-size:13.5px}
+  .cover{display:flex;gap:10px;font-size:13.5px}
+  .cover>div{flex:1;background:#faf7f0;border-radius:10px;padding:10px}
+  .cover ul{margin:4px 0 0;padding-left:18px}
+  .cover li{margin:2px 0}
+  .model-title{font-size:17px;font-weight:700;margin:2px 0 8px;color:#3f4550}
+  .struct{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .struct .tag{color:#4b5563;background:#f3efe6}
+  .para{border-left:3px solid var(--accent-soft);padding:2px 0 2px 12px;margin:14px 0}
+  .para-head{font-size:13.5px;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .given-tag{font-weight:400;font-size:11.5px;color:var(--muted);background:#f3efe6;border-radius:6px;padding:1px 6px}
+  .para-role{font-size:13px;color:var(--muted);margin:2px 0 6px}
+  .para-text{margin:0;font-size:16.5px;line-height:1.75}
+  .review-item{display:flex;gap:9px;align-items:flex-start;margin:10px 0}
+  .review-item .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:8px}
+  .summary{white-space:pre-wrap;background:#faf7f0;border-radius:12px;padding:12px;font-size:14px;line-height:1.65;font-family:ui-monospace,Menlo,monospace;border:1px solid #eee8db}
+  .row{display:flex;gap:10px}
+  .row .btn{margin:14px 0 4px}
+  .empty{color:var(--muted);font-size:14px}
+  .listcard{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+  .listcard .go{color:#c4bba9;font-size:20px;flex:none}
+  .footer-note{color:var(--muted);font-size:12.5px;text-align:center;margin:18px 4px 0;line-height:1.7}
+  .divider{height:1px;background:var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="prompts.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "xiezuo-peilian-v1";
+  var db = loadDb();
+
+  var CHECKS = [
+    { id:"tense",  label:"时态一致",   hint:"通篇用同一种时态。说明文、发言稿一般用一般现在时。" },
+    { id:"agree",  label:"主谓一致",   hint:"he / she / it 后面的动词记得加 s。" },
+    { id:"spell",  label:"拼写正确",   hint:"逐词看一遍，尤其是长单词和容易混的词。" },
+    { id:"link",   label:"连接词",     hint:"至少用 3 个：and / but / because / so / first / besides…" },
+    { id:"varied", label:"句式有变化", hint:"不要全是简单句，至少一个从句或动名词开头。" }
+  ];
+
+  var BANDS = [
+    { id:"b1", desc:"要点齐全，结构清楚，几乎没有语法错误，有 2–3 个亮点句。" },
+    { id:"b2", desc:"要点基本齐全，有少量错误但不影响理解，句子偏简单。" },
+    { id:"b3", desc:"漏了一两个要点，错误较多，个别句子读不懂。" },
+    { id:"b4", desc:"只写了一部分内容，错误多，句子不成形。" },
+    { id:"b5", desc:"几乎没写出完整内容。" }
+  ];
+
+  // 按满分换算五个档次的分数区间
+  function bandRanges(full){
+    if(full===20) return [[17,20],[13,16],[9,12],[5,8],[1,4]];
+    if(full===10) return [[9,10],[7,8],[5,6],[3,4],[1,2]];
+    return [[13,15],[10,12],[7,9],[4,6],[1,3]];
+  }
+  function bandLabel(full, id){
+    var idx = { b1:0, b2:1, b3:2, b4:3, b5:4 }[id];
+    var r = bandRanges(full)[idx];
+    return r[0] + "–" + r[1] + " 分";
+  }
+
+  var route = { name:"home", id:null };
+  var timer = { int:null, left:0, on:false };
+
+  function loadDb(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return { items:{} };
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== "object") return { items:{} };
+      if(!d.items) d.items = {};
+      return d;
+    }catch(e){ return { items:{} }; }
+  }
+  function saveDb(){
+    try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){}
+  }
+  function st(id){
+    if(!db.items[id]){
+      db.items[id] = { points:[], checks:{}, words:"", band:"", worry:"", review:["","",""], done:false, minutes:null, completedAt:null };
+    }
+    var s = db.items[id];
+    if(!s.review) s.review = ["","",""];
+    return s;
+  }
+  function findItem(id){
+    for(var i=0;i<window.PROMPTS.length;i++){ if(window.PROMPTS[i].id===id) return window.PROMPTS[i]; }
+    return null;
+  }
+  function esc(s){
+    return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function today(){
+    var d = new Date();
+    function p(n){ return n<10 ? "0"+n : ""+n; }
+    return d.getFullYear()+"/"+p(d.getMonth()+1)+"/"+p(d.getDate());
+  }
+  function statusOf(id){
+    var s = db.items[id];
+    if(!s) return { text:"未开始", cls:"" };
+    if(s.done) return { text:"已完成", cls:"done" };
+    if(s.band) return { text:"自评中", cls:"" };
+    if(s.points && s.points.length) return { text:"进行中", cls:"" };
+    return { text:"未开始", cls:"" };
+  }
+
+  /* ---------- views ---------- */
+
+  function renderHome(){
+    var html = "";
+    html += '<div class="top"><h1>英语写作陪练</h1><p class="sub">先自己写 → 再自己评 → 最后看范文</p></div>';
+
+    // 上次复盘
+    var latest = latestDone();
+    if(latest){
+      html += '<div class="card" style="border-left:4px solid var(--accent)">'
+        + '<div style="font-size:13px;color:var(--muted);margin-bottom:6px">上一次你留给自己的三条</div>';
+      for(var i=0;i<3;i++){
+        var r = (latest.s.review[i]||"").trim();
+        if(r) html += '<div style="font-size:15.5px;margin:5px 0">'+(i+1)+'. '+esc(r)+'</div>';
+      }
+      html += '</div>';
+    }
+
+    html += '<div class="card flat" style="background:#fff">'
+      + '<div style="font-size:14.5px;color:#3f4550">'
+      + '<b>怎么用：</b>在作业本上写作文 → 回来点开题目，做自评 → 提交后才看范文 → 写三条复盘。'
+      + '</div></div>';
+
+    html += '<h3 style="margin:18px 4px 2px">练习题目</h3>';
+    window.PROMPTS.forEach(function(p){
+      var s = statusOf(p.id);
+      html += '<div class="card listcard" data-go="'+p.id+'">'
+        + '<div>'
+        + '<div class="meta"><span class="tag">'+p.year+' · '+esc(p.paper)+'</span><span class="tag">'+esc(p.genre)+'</span>'
+        + (p.practiced ? '<span class="tag">以前练过</span>' : "")
+        + (s.cls==="done" ? '<span class="tag done">'+s.text+'</span>' : (s.text!=="未开始" ? '<span class="tag">'+s.text+'</span>' : ""))
+        + '</div>'
+        + '<div style="font-size:17px;font-weight:600;margin-top:4px">'+esc(p.title)+'</div>'
+        + '</div><div class="go">›</div></div>';
+    });
+
+    var doneCount = window.PROMPTS.filter(function(p){ return db.items[p.id] && db.items[p.id].done; }).length;
+    html += '<div class="footer-note">已完成 '+doneCount+' / '+window.PROMPTS.length+' 篇<br>记录只保存在这台手机的浏览器里</div>';
+    if(doneCount>0){
+      html += '<button class="btn plain" data-action="copy-all">复制全部练习记录</button>';
+    }
+    return html;
+  }
+
+  function latestDone(){
+    var best = null, bestId = null;
+    Object.keys(db.items).forEach(function(id){
+      var s = db.items[id];
+      if(s.done && (!best || (s.completedAt||0) > (best.completedAt||0))){ best = s; bestId = id; }
+    });
+    if(!best) return null;
+    return { s:best, item:findItem(bestId) };
+  }
+
+  function steps(n){
+    var names = ["写","自评","范文","复盘"];
+    var h = '<div class="steps">';
+    names.forEach(function(name,i){
+      h += '<span class="dot '+(i<=n?'on':'')+'"></span><span'+(i===n?' style="color:var(--accent);font-weight:600"':'')+'>'+name+'</span>';
+      if(i<names.length-1) h += '<span style="color:#ddd6c8">·</span>';
+    });
+    h += '</div><div class="bar"><i style="width:'+((n+1)*25)+'%"></i></div>';
+    return h;
+  }
+
+  function promptCard(p){
+    var h = '<div class="card">';
+    h += '<div class="meta"><span class="tag">'+p.year+' · '+esc(p.paper)+'</span><span class="tag">'+esc(p.genre)+'</span><span class="tag">'+p.timeLimit+' 分钟</span></div>';
+    h += '<div class="prompt-title">'+esc(p.title)+'</div>';
+    h += '<div class="prompt-body">';
+    p.task.forEach(function(t){ h += '<p>'+esc(t)+'</p>'; });
+    h += '</div>';
+    if(p.table){
+      h += '<table class="pt"><thead><tr>';
+      p.table.columns.forEach(function(c){ h += '<th>'+esc(c.label)+'</th>'; });
+      h += '</tr></thead><tbody><tr>';
+      p.table.columns.forEach(function(c){
+        h += '<td>';
+        c.items.forEach(function(it){ h += '· '+esc(it)+'<br>'; });
+        h += '</td>';
+      });
+      h += '</tr></tbody></table>';
+      if(p.tableNote) h += '<p class="hint">'+esc(p.tableNote)+'</p>';
+    }
+    if(p.requirements && p.requirements.length){
+      h += '<div style="font-size:14px;color:#4b5563;margin-top:10px">要求</div><ul class="req">';
+      p.requirements.forEach(function(r){ h += '<li>'+esc(r)+'</li>'; });
+      h += '</ul>';
+    }
+    if(p.givenStart){
+      h += '<div class="given-label">开头已给（照抄）</div><div class="given">'+esc(p.givenStart)+'</div>';
+    }
+    if(p.givenEnd){
+      h += '<div class="given-label">结尾已给（照抄）</div><div class="given">'+esc(p.givenEnd)+'</div>';
+    }
+    if(p.sample){
+      h += '<div class="given-label">题目给的范文（照着它的结构写自己）</div><div class="given" style="font-family:inherit;font-size:15.5px;line-height:1.7"><b>'+esc(p.sample.title)+'</b><br>'+esc(p.sample.text)+'</div>';
+    }
+    if(p.vocabulary && p.vocabulary.length){
+      h += '<div class="given-label">参考词汇</div><div class="vocab">';
+      p.vocabulary.forEach(function(v){ h += '<span>'+esc(v.en)+' · '+esc(v.cn)+'</span>'; });
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function renderWrite(p){
+    var s = st(p.id);
+    var h = '<div class="top"><h1 style="font-size:19px">第 1 步 · 写</h1><p class="sub">在作业本上写，写完拍照发给老师</p></div>';
+    h += steps(0);
+    h += promptCard(p);
+
+    h += '<div class="card">'
+      + '<div class="clock-row">'
+      + '<div><div style="font-size:13px;color:var(--muted)">计时（可关）</div><div class="clock" id="clock" style="font-size:19px">'+p.timeLimit+' 分钟</div></div>'
+      + '<label class="switch"><input type="checkbox" id="timerSw" '+(timer.on?'checked':'')+'>倒计时</label>'
+      + '</div>'
+      + '<p class="hint">'+(timer.on ? '时间到会提示，但不会打断你，可以继续写完。' : '默认不打开。想练考场节奏再打开。')+'</p>'
+      + '</div>';
+
+    h += '<button class="btn" data-action="to-self">我写完了，开始自评</button>';
+    h += '<button class="btn plain" data-action="home">← 返回题目列表</button>';
+    return h;
+  }
+
+  function renderSelf(p){
+    var s = st(p.id);
+    var h = '<div class="top"><h1 style="font-size:19px">第 2 步 · 自主评阅</h1><p class="sub">对着自己的作文，一项一项打勾</p></div>';
+    h += steps(1);
+
+    h += '<div class="card">';
+    h += '<h2>要点清单</h2>';
+    if(p.minPoints) h += '<p class="hint">题目要求至少写 '+p.minPoints+' 个要点，勾出你真正写到的。</p>';
+    else h += '<p class="hint">把写到的要点都勾上，没写的不要勾。</p>';
+
+    var groups = [];
+    p.points.forEach(function(pt){
+      var g = pt.group || "要点";
+      var found = groups.filter(function(x){ return x.name===g; })[0];
+      if(!found){ found = { name:g, items:[] }; groups.push(found); }
+      found.items.push(pt);
+    });
+    groups.forEach(function(g){
+      h += '<div class="group-label">'+esc(g.name)+'</div>';
+      g.items.forEach(function(pt){
+        var on = s.points.indexOf(pt.id)>=0;
+        h += '<label class="checkitem"><input type="checkbox" data-point="'+pt.id+'" '+(on?'checked':'')+'><span>'+esc(pt.text)+'</span></label>';
+      });
+    });
+    var total = p.points.length;
+    var picked = s.points.length;
+    h += '<div class="counter" id="ptCount">已勾选 '+picked+' / '+total+'</div>';
+
+    h += '</div>';
+
+    h += '<div class="card">';
+    h += '<h2>五项自查</h2><p class="hint">逐条对着自己的作文看，做到就打勾。</p>';
+    CHECKS.forEach(function(c){
+      var on = !!s.checks[c.id];
+      h += '<label class="checkitem"><input type="checkbox" data-check="'+c.id+'" '+(on?'checked':'')+'><span><b>'+esc(c.label)+'</b><br><small style="color:var(--muted)">'+esc(c.hint)+'</small></span></label>';
+    });
+    h += '<div class="field"><label>自己数一下词数（只算正文）</label><input type="number" id="words" inputmode="numeric" min="0" max="300" value="'+esc(s.words)+'" placeholder="例如 85"></div>';
+    h += '</div>';
+
+    h += '<div class="card">';
+    h += '<h2>给自己打个分</h2><p class="hint">这篇满分 '+p.fullScore+' 分。选最接近的一档，不用纠结。</p>';
+    BANDS.forEach(function(b){
+      var sel = s.band===b.id;
+      h += '<label class="band '+(sel?'sel':'')+'" data-band="'+b.id+'"><input type="radio" name="band" '+(sel?'checked':'')+'><span><b>'+bandLabel(p.fullScore,b.id)+'</b><small>'+esc(b.desc)+'</small></span></label>';
+    });
+    h += '</div>';
+
+    h += '<div class="card">';
+    h += '<h2>最没把握的地方</h2><p class="hint">写一句就行。老师远程看这一句，就知道该讲哪里。</p>';
+    h += '<textarea id="worry" placeholder="比如：我不确定这里该用 should 还是 had better；最后一句不知道怎么收尾。">'+esc(s.worry)+'</textarea>';
+    h += '</div>';
+
+    h += '<button class="btn" id="toModel" data-action="to-model" '+(s.band?'':'disabled')+'>提交自评，查看范文</button>';
+    if(!s.band) h += '<p class="hint" style="text-align:center">先选一个分数档，才能看范文。</p>';
+    h += '<button class="btn plain" data-action="back-write">← 回去再改改</button>';
+    return h;
+  }
+
+  function renderModel(p){
+    var s = st(p.id);
+    var mine = s.points;
+    var modelPts = p.modelPoints || [];
+    var missed = modelPts.filter(function(x){ return mine.indexOf(x)<0; });
+    var words = p.model.paras.map(function(x){ return x.text; }).join(" ").split(/\s+/).filter(Boolean).length;
+
+    var h = '<div class="top"><h1 style="font-size:19px">第 3 步 · 范文</h1><p class="sub">先看整篇怎么分段，再挑句子细看</p></div>';
+    h += steps(2);
+
+    // 1. 整篇
+    h += '<div class="card">';
+    h += '<h2>范文全文</h2>';
+    h += '<div class="model-title">'+esc(p.title)+'</div>';
+    h += '<div class="struct">';
+    h += '<span class="tag">'+esc(p.model.structure)+'</span>';
+    h += '<span class="tag">共 '+p.model.paras.length+' 段</span>';
+    h += '<span class="tag">约 '+words+' 词</span>';
+    h += '</div>';
+    p.model.paras.forEach(function(pa,i){
+      h += '<div class="para">';
+      h += '<div class="para-head"><b>'+esc(pa.label)+'</b>'+(pa.given?'<span class="given-tag">题目已给</span>':'')+'</div>';
+      h += '<div class="para-role">'+esc(pa.role)+'</div>';
+      h += '<p class="para-text">'+esc(pa.text)+'</p>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<p class="hint" style="margin-top:10px">范文通常比考场要求长，重点看它怎么分段、每段做什么，不必逐句照搬。</p>';
+    h += '</div>';
+
+    // 2. 要点差距
+    h += '<div class="card">';
+    h += '<h2>要点对照</h2>';
+    h += '<div class="cover">';
+    h += '<div><b>你勾的要点</b><br>'+(mine.length?mine.length+' 个':'还没勾')+'</div>';
+    h += '<div><b>范文覆盖</b><br>'+modelPts.length+' 个</div>';
+    h += '</div>';
+    if(missed.length){
+      h += '<p class="hint" style="margin-top:10px">范文写了、但你没勾的要点：</p><ul class="req">';
+      missed.forEach(function(id){
+        var pt = p.points.filter(function(x){ return x.id===id; })[0];
+        if(pt) h += '<li>'+esc(pt.text)+'</li>';
+      });
+      h += '</ul>';
+    }else{
+      h += '<p class="hint" style="margin-top:10px">范文里的要点你都勾到了。接下来看表达差距。</p>';
+    }
+    h += '</div>';
+
+    // 3. 关键句
+    h += '<div class="card">';
+    h += '<h2>挑几句看</h2><p class="hint">只挑关键句拆解，完整文章看上面。点句子展开。</p>';
+    var byPara = {};
+    p.highlights.forEach(function(x){ (byPara[x.para] = byPara[x.para] || []).push(x); });
+    Object.keys(byPara).sort(function(a,b){ return a-b; }).forEach(function(k){
+      var pa = p.model.paras[k];
+      h += '<div class="group-label">'+esc(pa.label)+'</div>';
+      byPara[k].forEach(function(x,j){
+        h += '<div class="sentence" data-sent="'+k+'-'+j+'">'
+          + '<div class="en"><div class="num">'+(j+1)+'</div><div class="txt">'+esc(x.en)+'</div></div>'
+          + '<div class="more">'
+          + '<div class="cn">'+esc(x.cn)+'</div>'
+          + '<div class="tip">好在哪：'+esc(x.tip)+'</div>'
+          + (x.alt ? '<div class="alt">还能这样说：'+esc(x.alt)+'</div>' : '')
+          + '</div></div>';
+      });
+    });
+    h += '</div>';
+
+    h += '<p class="hint" style="margin:10px 4px">'+esc(p.sourceNote||"")+(p.note?'<br>'+esc(p.note):'')+'</p>';
+    h += '<button class="btn" data-action="to-review">看完了，写三条复盘</button>';
+    return h;
+  }
+
+  function renderReview(p){
+    var s = st(p.id);
+    var h = '<div class="top"><h1 style="font-size:19px">第 4 步 · 复盘</h1><p class="sub">只写给自己看，下一篇开始前会先弹出来</p></div>';
+    h += steps(3);
+    h += '<div class="card">';
+    h += '<h2>下次要注意的三件事</h2>';
+    var ph = ["比如：这篇分几段，我写的时候分了几段","比如：哪个要点我漏了，范文放在了哪一段","比如：有哪一句我下次可以直接用"];
+    for(var i=0;i<3;i++){
+      h += '<div class="review-item"><div class="n">'+(i+1)+'</div><textarea data-review="'+i+'" placeholder="'+esc(ph[i])+'">'+esc(s.review[i]||"")+'</textarea></div>';
+    }
+    h += '</div>';
+    h += '<button class="btn" id="finish" data-action="finish">完成本次练习</button>';
+    h += '<button class="btn plain" data-action="back-model">← 再看一眼范文</button>';
+    return h;
+  }
+
+  function renderDone(p){
+    var s = st(p.id);
+    var h = '<div class="top"><h1 style="font-size:19px">练习完成</h1><p class="sub">把下面这段复制给老师，或者直接截图</p></div>';
+    h += '<div class="card"><div class="summary" id="summaryText">'+esc(summary(p,s))+'</div>';
+    h += '<button class="btn" data-action="copy-one">复制这段小结</button>';
+    h += '<button class="btn ghost" data-action="again">再练一次（清空上次自评）</button>';
+    h += '<button class="btn plain" data-action="home">回到题目列表</button>';
+    h += '</div>';
+    h += '<div class="footer-note">作文原文在你拍的照片里，这段小结只记录自评结果。</div>';
+    return h;
+  }
+
+  function summary(p,s){
+    var checks = CHECKS.map(function(c){ return c.label + (s.checks[c.id]?" ✓":" ✗"); }).join("；");
+    var band = s.band ? bandLabel(p.fullScore, s.band) : "未选";
+    var lines = [];
+    lines.push("【英语写作练习小结】");
+    lines.push("题目：" + p.year + " " + p.paper + " · " + p.title);
+    lines.push("日期：" + today());
+    if(s.minutes) lines.push("用时：" + s.minutes + " 分钟");
+    lines.push("词数：" + (s.words || "未填") + "（要求 " + p.wordNote + "）");
+    lines.push("要点覆盖：" + s.points.length + " / " + p.points.length);
+    lines.push("自评档次：" + band + "（满分 " + p.fullScore + " 分）");
+    lines.push("五项自查：" + checks);
+    if((s.worry||"").trim()) lines.push("最没把握：" + s.worry.trim());
+    var rs = s.review.map(function(x){return (x||"").trim();}).filter(Boolean);
+    if(rs.length){
+      lines.push("复盘：");
+      rs.forEach(function(r,i){ lines.push("  "+(i+1)+". "+r); });
+    }
+    lines.push("（作文原文见微信照片）");
+    return lines.join("\n");
+  }
+
+  /* ---------- render & bind ---------- */
+
+  function render(){
+    var app = document.getElementById("app");
+    var p = route.id ? findItem(route.id) : null;
+    var html = "";
+    if(route.name==="home" || !p){
+      html = renderHome();
+    }else if(route.name==="write"){
+      html = renderWrite(p);
+    }else if(route.name==="self"){
+      html = renderSelf(p);
+    }else if(route.name==="model"){
+      html = renderModel(p);
+    }else if(route.name==="review"){
+      html = renderReview(p);
+    }else if(route.name==="done"){
+      html = renderDone(p);
+    }
+    app.innerHTML = html;
+
+    if(route.name==="write" && timer.on){ paintClock(); }
+  }
+
+  function go(name, id){
+    if(name!=="write"){ stopTimer(); }
+    route = { name:name, id:(id!==undefined?id:route.id) };
+    render();
+    window.scrollTo(0,0);
+  }
+
+  // 自评 / 复盘表单的变化
+  document.getElementById("app").addEventListener("change", function(e){
+    var t = e.target;
+    if(t.id==="timerSw"){
+      var pw = findItem(route.id);
+      if(t.checked){ startTimer(pw.timeLimit); }
+      else {
+        stopTimer();
+        var el = document.getElementById("clock");
+        if(el){ el.textContent = pw.timeLimit+" 分钟"; el.style.fontSize = "19px"; }
+      }
+      return;
+    }
+    if(route.name!=="self") return;
+    var p = findItem(route.id);
+    if(!p) return;
+    var s = st(p.id);
+
+    if(t.dataset && t.dataset.point){
+      var id = t.dataset.point;
+      var i = s.points.indexOf(id);
+      if(t.checked){ if(i<0) s.points.push(id); } else { if(i>=0) s.points.splice(i,1); }
+      saveDb();
+      var c = document.getElementById("ptCount");
+      if(c){
+        c.textContent = "已勾选 " + s.points.length + " / " + p.points.length;
+        if(p.minPoints && s.points.length>=p.minPoints) c.classList.add("ok");
+        else c.classList.remove("ok");
+      }
+      return;
+    }
+    if(t.dataset && t.dataset.check){
+      s.checks[t.dataset.check] = !!t.checked;
+      saveDb();
+      return;
+    }
+    var bandEl = t.closest ? t.closest("[data-band]") : null;
+    if(bandEl){
+      s.band = bandEl.dataset.band;
+      saveDb();
+      render();
+      return;
+    }
+    if(t.id==="words"){ s.words = t.value; saveDb(); }
+  });
+
+  document.getElementById("app").addEventListener("input", function(e){
+    var t = e.target;
+    if(route.name==="self"){
+      var p = findItem(route.id);
+      if(!p) return;
+      var s = st(p.id);
+      if(t.id==="words"){ s.words = t.value; saveDb(); }
+      if(t.id==="worry"){ s.worry = t.value; saveDb(); }
+      return;
+    }
+    if(route.name==="review" && t.dataset && t.dataset.review!==undefined){
+      var pr = findItem(route.id);
+      if(!pr) return;
+      var sr = st(pr.id);
+      sr.review[parseInt(t.dataset.review,10)] = t.value;
+      saveDb();
+    }
+  });
+
+  /* ---------- timer ---------- */
+
+  function startTimer(limit){
+    stopTimer();
+    timer.left = limit*60;
+    timer.on = true;
+    paintClock();
+    timer.int = setInterval(function(){
+      timer.left--;
+      if(timer.left<=0){
+        timer.left = 0;
+        paintClock(true);
+        stopTimer(true);
+        return;
+      }
+      paintClock();
+    },1000);
+  }
+  function stopTimer(keepFlag){
+    if(timer.int){ clearInterval(timer.int); timer.int = null; }
+    if(!keepFlag) timer.on = false;
+  }
+  function paintClock(ended){
+    var el = document.getElementById("clock");
+    if(!el) return;
+    if(ended){ el.textContent = "时间到"; el.style.fontSize = "18px"; return; }
+    el.style.fontSize = "22px";
+    var m = Math.floor(timer.left/60), sec = timer.left%60;
+    el.textContent = m + ":" + (sec<10?"0"+sec:sec);
+  }
+  function usedMinutes(p){
+    if(!timer.on && !timer.int) return null;
+    var total = p.timeLimit*60;
+    var used = Math.round((total - timer.left)/60);
+    return used>0 ? used : null;
+  }
+
+  /* ---------- copy ---------- */
+
+  function copyText(text, btn){
+    function ok(){
+      if(btn){ var old = btn.textContent; btn.textContent = "已复制"; setTimeout(function(){ btn.textContent = old; }, 1500); }
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); ok(); }catch(e){ alert("复制失败，请长按手动选择"); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    }else{ fallback(); }
+  }
+
+  function allSummary(){
+    var parts = [];
+    Object.keys(db.items).forEach(function(id){
+      var s = db.items[id];
+      if(!s.done) return;
+      var p = findItem(id);
+      if(p) parts.push(summary(p,s));
+    });
+    return parts.length ? parts.join("\n\n———\n\n") : "还没有完成的练习。";
+  }
+
+  /* ---------- events ---------- */
+
+  document.getElementById("app").addEventListener("click", function(e){
+    var t = e.target;
+    while(t && t!==document.body && !t.dataset.go && !t.dataset.action && !t.dataset.sent && !t.dataset.band){
+      t = t.parentNode;
+    }
+    if(!t || t===document.body) return;
+
+    if(t.dataset.go){
+      var sid = t.dataset.go;
+      var stt = db.items[sid];
+      go((stt && stt.done) ? "done" : "write", sid);
+      return;
+    }
+
+    if(t.dataset.sent!==undefined){
+      t.classList.toggle("open");
+      return;
+    }
+
+    var act = t.dataset.action;
+    if(act==="home"){ go("home"); return; }
+    if(act==="to-self"){
+      var p = findItem(route.id);
+      var used = usedMinutes(p);
+      if(used){ st(p.id).minutes = used; saveDb(); }
+      stopTimer();
+      go("self");
+      return;
+    }
+    if(act==="back-write"){ go("write"); return; }
+    if(act==="to-model"){
+      var pp = findItem(route.id);
+      if(!st(pp.id).band) return;
+      go("model");
+      return;
+    }
+    if(act==="back-model"){ go("model"); return; }
+    if(act==="to-review"){ go("review"); return; }
+    if(act==="finish"){
+      var ppp = findItem(route.id);
+      var ss = st(ppp.id);
+      var any = ss.review.some(function(x){ return (x||"").trim(); });
+      if(!any){ alert("至少写一条再完成，哪怕只有一句。"); return; }
+      ss.done = true;
+      ss.completedAt = Date.now();
+      saveDb();
+      go("done");
+      return;
+    }
+    if(act==="copy-one"){
+      var pppp = findItem(route.id);
+      copyText(summary(pppp, st(pppp.id)), t);
+      return;
+    }
+    if(act==="again"){
+      if(!confirm("清空这篇的自评和复盘，重新练一遍？")) return;
+      delete db.items[route.id];
+      saveDb();
+      go("write");
+      return;
+    }
+    if(act==="copy-all"){ copyText(allSummary(), t); return; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
