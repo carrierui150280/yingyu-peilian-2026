@@ -46,7 +46,7 @@ window.PROMPTS = [
     model: {
       structure: "三段式 · 开头（已给）→ 三条小行动 → 总结升华",
       paras: [
-        { label: "第一段 · 开头（已给）", role: "点题：美好的未来从小事开始，下面分享我的看法", given: true, text: "Small Actions Lead to a Bright Future. A bright future starts with small actions. I'd like to share my opinions." },
+        { label: "第一段 · 开头（已给）", role: "点题：美好的未来从小事开始，下面分享我的看法", given: true, text: "A bright future starts with small actions. I'd like to share my opinions." },
         { label: "第二段 · 三条小行动", role: "First 阅读、Second 做家务、Third 运动，每条都写“做什么 + 有什么用”", text: "First, doing some reading can open our eyes and make us think independently. Reading various books, we can gain wisdom. Second, doing housework regularly helps us learn to look after ourselves well. It makes us gradually understand the hard work that our family members bear. Third, exercising regularly helps build up our body and make us energetic enough to face challenges." },
         { label: "第三段 · 总结", role: "承认小事简单，但强调积累，用 If 条件句收尾", text: "These small actions might seem simple, but they help us grow little by little. If we keep doing them, we will have a bright future." }
       ]
